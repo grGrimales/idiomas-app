@@ -4,11 +4,21 @@ import { Observable } from 'rxjs';
 import { Phrase } from './playlists.service'; // La ruta ahora es local a la carpeta 'services'
 import { environment } from '../../environments/environment';
 
+export interface GenerateAudioParams {
+  voiceId: string;
+  target: 'origin' | 'translation';
+  index?: number;
+  gender?: string;
+}
+
+
 @Injectable({
   providedIn: 'root'
 })
 export class PhrasesService {
-  private apiUrl =  `${environment.backendUrl}`;
+  private apiUrl = `${environment.backendUrl}`;
+
+
 
   constructor(private http: HttpClient) { }
 
@@ -69,7 +79,11 @@ export class PhrasesService {
 
   createRelaxSession(config: any): Observable<Phrase[]> {
     return this.http.post<Phrase[]>(`${this.apiUrl}/phrases/relax-session`, config);
-  } 
-
-
   }
+
+
+  generateAudio(phraseId: string, params: GenerateAudioParams): Observable<Phrase> {
+    return this.http.post<Phrase>(`${this.apiUrl}/phrases/${phraseId}/generate-audio`, params);
+  }
+
+}

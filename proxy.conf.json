@@ -1,0 +1,11 @@
+{
+  "/eleven-api": {
+    "target": "https://api.elevenlabs.io",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/eleven-api": ""
+    },
+    "logLevel": "debug"
+  }
+}

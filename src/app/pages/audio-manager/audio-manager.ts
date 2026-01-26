@@ -1,7 +1,7 @@
 import { Component, OnInit, ChangeDetectorRef, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { PhrasesService } from '../../services/phrases.service';
+import { GenerateAudioParams, PhrasesService } from '../../services/phrases.service';
 import { Playlist, Phrase, Translation } from '../../services/playlists.service';
 import { DragAndDropDirective } from '../../shared/directives/drag-and-drop';
 import { PlaylistsService } from '../../services/playlists.service';
@@ -36,6 +36,15 @@ export class AudioManagerComponent implements OnInit, OnDestroy {
 
   showOnlyWithAudio: boolean = false;
   public copiedPhrases: { [key: string]: boolean } = {};
+
+  generatingStatus: { [key: string]: boolean } = {};
+
+
+  private voiceConfig = {
+    origin: 'Lupe',           // Voz por defecto para texto original (Inglés)
+    translationFemale: 'Joanna', // Voz femenina para traducción (Español)
+    translationMale: 'Matthew'  // Voz masculina para traducción (Español)
+  };
 
   // ordenar aleatoriamente
   showRandomOrder: boolean = false;
@@ -264,4 +273,45 @@ export class AudioManagerComponent implements OnInit, OnDestroy {
       alert('No se pudo copiar el texto.');
     });
   }
+
+
+  generatePollyAudio(phrase: Phrase, target: 'origin' | 'translation', gender?: string, index: number = 0): void {
+    // Clave única para el spinner: phraseId + target + (gender si existe)
+    const statusKey = `${phrase._id}-${target}-${gender || 'origin'}`;
+
+    // Determinar VoiceId basado en el objetivo y género
+    let voiceId = this.voiceConfig.origin;
+    if (target === 'translation') {
+      voiceId = gender === 'femenino' ? this.voiceConfig.translationFemale : this.voiceConfig.translationMale;
+    }
+
+    const params: GenerateAudioParams = {
+      voiceId: voiceId,
+      target: target,
+      index: index,
+      gender: gender
+    };
+
+    this.generatingStatus[statusKey] = true;
+    this.cdr.detectChanges();
+
+    this.phrasesService.generateAudio(phrase._id, params).subscribe({
+      next: (updatedPhrase) => {
+        this.generatingStatus[statusKey] = false;
+        this.handleUpdatedPhrase(updatedPhrase);
+      },
+      error: (err) => {
+        console.error('Error generando audio:', err);
+        alert('Error al generar el audio con Polly.');
+        this.generatingStatus[statusKey] = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  // Helper para saber si se está generando un audio específico
+  isGenerating(phraseId: string, target: string, gender: string = 'origin'): boolean {
+    return this.generatingStatus[`${phraseId}-${target}-${gender}`] || false;
+  }
+
 }
