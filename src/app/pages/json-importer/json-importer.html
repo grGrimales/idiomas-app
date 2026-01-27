@@ -1,0 +1,29 @@
+<div class="container mx-auto p-6">
+  <h2 class="text-2xl font-bold mb-4 text-gray-800">Importar Frases (JSON)</h2>
+
+  <div class="bg-white rounded-lg shadow p-6">
+    <p class="mb-2 text-sm text-gray-600">Pega tu estructura JSON aquí:</p>
+    
+    <textarea 
+      [(ngModel)]="jsonInput" 
+      rows="15" 
+      class="w-full p-4 border border-gray-300 rounded-lg font-mono text-sm focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-50"
+      placeholder='{ "groupId": 2, "phrases": [...] }'>
+    </textarea>
+
+    <div class="mt-4 flex items-center justify-between">
+      <button 
+        (click)="submitJson()" 
+        [disabled]="!jsonInput || isLoading"
+        class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded disabled:opacity-50 disabled:cursor-not-allowed transition-colors">
+        {{ isLoading ? 'Enviando...' : 'Importar JSON' }}
+      </button>
+
+      <div *ngIf="statusMessage" 
+           [ngClass]="isError ? 'text-red-600 bg-red-100' : 'text-green-600 bg-green-100'"
+           class="px-4 py-2 rounded">
+        {{ statusMessage }}
+      </div>
+    </div>
+  </div>
+</div>

@@ -86,4 +86,8 @@ export class PhrasesService {
     return this.http.post<Phrase>(`${this.apiUrl}/phrases/${phraseId}/generate-audio`, params);
   }
 
+  importPhrasesBulk(data: any): Observable<any> {
+    return this.http.post(`${this.apiUrl}/phrases`, data);
+  }
+
 }

@@ -7,3 +7,4 @@ export const environment = {
       uploadPreset: 'angular_audio_upls--dsada' // <-- Reemplaza con tu Upload Preset de desarrollo
    }
 };
+

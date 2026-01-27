@@ -12,6 +12,7 @@ import { AssessmentSetupComponent } from './pages/assessment-setup/assessment-se
 import { DeepStudySetupComponent } from './pages/deep-study-setup/deep-study-setup';
 import { DeepStudyViewComponent } from './pages/deep-study-view/deep-study-view';
 import { RelaxNew } from './pages/relax-new/relax-new';
+import { JsonImporterComponent } from './pages/json-importer/json-importer';
 
 @Component({
   standalone: true,
@@ -32,6 +33,10 @@ export const routes: Routes = [
 
   { path: 'deep-study-setup', component: DeepStudySetupComponent, canActivate: [AuthGuard] },
   { path: 'deep-study-view', component: DeepStudyViewComponent, canActivate: [AuthGuard] },
+
+
+  // Nueva ruta:
+  { path: 'importar-json', component: JsonImporterComponent, canActivate: [AuthGuard] },
 
 
 ];
